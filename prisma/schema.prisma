@@ -1,0 +1,177 @@
+// EventLink Enterprise Multi-Tenant SaaS Database Schema
+// Configured for MongoDB Atlas / Local MongoDB via Prisma ORM
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+// ==========================================
+// ENUMS
+// ==========================================
+
+enum UserRole {
+  ADMIN
+  ORGANIZER
+  ATTENDEE
+}
+
+enum Seasonality {
+  SPRING_2026
+  SUMMER_2026
+  FALL_2026
+  WINTER_2026
+  ANNUAL_SERIES
+  QUARTERLY_SUMMIT
+}
+
+enum StreamingStatus {
+  DRAFT
+  UPCOMING
+  LIVE
+  ENDED
+  ARCHIVED
+}
+
+enum TierType {
+  EARLY_BIRD
+  GENERAL_ADMISSION
+  VIP
+  VIRTUAL_PASS
+  SPEAKER_PASS
+}
+
+enum RegistrationStatus {
+  PENDING
+  CONFIRMED
+  CHECKED_IN
+  CANCELLED
+  REFUNDED
+}
+
+enum TransactionStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  REFUNDED
+}
+
+// ==========================================
+// MONGODB MODELS
+// ==========================================
+
+/// User model supporting RBAC across Enterprise Organizations and Attendees
+model User {
+  id             String    @id @default(auto()) @map("_id") @db.ObjectId
+  name           String?
+  email          String    @unique
+  emailVerified  DateTime?
+  image          String?
+  passwordHash   String?
+  role           UserRole  @default(ATTENDEE)
+  
+  // Organization tenant association (for Organizers & Admins)
+  organizationId String?   @db.ObjectId
+  organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+
+  // Event Registrations (for Attendees)
+  registrations  TicketRegistration[]
+
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
+
+/// Tenant model representing an Event Production Company or Enterprise Client
+model Organization {
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  name            String
+  slug            String   @unique
+  logoUrl         String?
+  stripeAccountId String?  // Stripe Connect Destination Account ID for direct payouts
+
+  users           User[]
+  events          Event[]
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+/// Core Event Entity with Seasonality tracking and Live Streaming state management
+model Event {
+  id              String          @id @default(auto()) @map("_id") @db.ObjectId
+  organizationId  String          @db.ObjectId
+  organization    Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  
+  title           String
+  slug            String          @unique
+  description     String?
+  bannerUrl       String?
+  seasonality     Seasonality     @default(ANNUAL_SERIES)
+  streamingStatus StreamingStatus @default(DRAFT)
+  streamUrl       String?
+  
+  startDate       DateTime
+  endDate         DateTime
+  location        String?
+
+  ticketTiers     TicketTier[]
+
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+}
+
+/// Inventory tier for an event defining capacity limits and pricing in LKR cents
+model TicketTier {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  eventId     String   @db.ObjectId
+  event       Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  name        String
+  tierType    TierType @default(GENERAL_ADMISSION)
+  priceInCents Int     // Stored in LKR cents (e.g., 1490000 = LKR 14,900.00)
+  capacity    Int      // Maximum tickets available
+  soldCount   Int      @default(0)
+
+  registrations TicketRegistration[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+/// Attendee ticket issuance mapping an attendee user to a purchased TicketTier
+model TicketRegistration {
+  id           String             @id @default(auto()) @map("_id") @db.ObjectId
+  ticketTierId String             @db.ObjectId
+  ticketTier   TicketTier         @relation(fields: [ticketTierId], references: [id], onDelete: Restrict)
+  
+  attendeeId   String             @db.ObjectId
+  attendee     User               @relation(fields: [attendeeId], references: [id], onDelete: Restrict)
+
+  qrCodeString String             @unique // Encrypted payload used for check-in verification
+  status       RegistrationStatus @default(PENDING)
+
+  transactions Transaction[]
+
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+}
+
+/// Financial Ledger entry recording Stripe Connect Destination Charges and fee splits
+model Transaction {
+  id                   String            @id @default(auto()) @map("_id") @db.ObjectId
+  registrationId       String            @db.ObjectId
+  registration         TicketRegistration @relation(fields: [registrationId], references: [id], onDelete: Cascade)
+
+  stripePaymentIntentId String           @unique
+  grossAmountInCents   Int               // Total payment from customer in LKR cents
+  platformFeeInCents   Int               // SaaS platform cut
+  organizerPayoutInCents Int             // Net transferred to connected Stripe account
+  status               TransactionStatus @default(PENDING)
+
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+}
