@@ -25,7 +25,7 @@ export default function ContactPage() {
             Contact Enterprise Sales Team
           </h1>
           <p className="text-slate-600 text-sm font-light leading-relaxed">
-            Get a tailored quote in Sri Lankan Rupees (LKR) for custom event series, dedicated MongoDB infrastructure, and 24/7 SLA support.
+            Get a tailored quote in Sri Lankan Rupees (LKR) for custom event series, dedicated cloud infrastructure, and 24/7 SLA support.
           </p>
         </div>
 

@@ -100,7 +100,7 @@ function SignupForm() {
               <div className="p-2 rounded-lg bg-indigo-600/20 text-indigo-400 border border-indigo-500/30">
                 <ShieldCheck className="w-4 h-4" />
               </div>
-              <span>Encrypted MongoDB Atlas Data Security</span>
+              <span>Encrypted Enterprise Data Security</span>
             </div>
 
             <div className="flex items-center gap-3 text-xs text-gray-300">
@@ -240,7 +240,7 @@ function SignupForm() {
               disabled={isLoading}
               className="w-full py-4 rounded-xl font-extrabold bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-95 disabled:opacity-50 text-white text-sm shadow-xl shadow-indigo-600/35 transition-all flex items-center justify-center gap-2 glow-purple"
             >
-              {isLoading ? "Saving User to MongoDB Atlas..." : "Create Free Account"} <ArrowRight className="w-4 h-4" />
+              {isLoading ? "Creating Enterprise Account..." : "Create Free Account"} <ArrowRight className="w-4 h-4" />
             </button>
           </form>
 

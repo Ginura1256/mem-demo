@@ -114,7 +114,7 @@ export default function PricingPage() {
                 Enterprise Platform
               </span>
               <h3 className="text-2xl font-black text-slate-900">Custom Enterprise</h3>
-              <p className="text-xs text-slate-500 font-light">Custom SLA, dedicated MongoDB cluster, and white-label branding.</p>
+              <p className="text-xs text-slate-500 font-light">Custom SLA, dedicated cloud database cluster, and white-label branding.</p>
 
               <div className="pt-2">
                 <span className="text-4xl font-black text-slate-900">{formatCurrency(65000 * 100)}</span>
@@ -126,7 +126,7 @@ export default function PricingPage() {
                   <Check className="w-4 h-4 text-emerald-600 shrink-0" /> Unlimited Attendees & Streams
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" /> Dedicated MongoDB Atlas Instance
+                  <Check className="w-4 h-4 text-emerald-600 shrink-0" /> Dedicated Cloud Database Instance
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Check className="w-4 h-4 text-emerald-600 shrink-0" /> 0% Platform Ticket Fee

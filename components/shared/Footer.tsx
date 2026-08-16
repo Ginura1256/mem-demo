@@ -19,12 +19,12 @@ export function Footer() {
             </Link>
 
             <p className="text-slate-600 text-xs sm:text-sm font-light max-w-sm leading-relaxed">
-              Sri Lanka's leading enterprise SaaS event management platform. Multi-tier LKR ticketing, WebRTC 4K live streaming, and MongoDB Atlas database security.
+              Sri Lanka's leading enterprise SaaS event management platform. Multi-tier LKR ticketing, WebRTC 4K live streaming, and enterprise cloud database security.
             </p>
 
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold shadow-sm">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> MongoDB Synced
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> Database Synced
               </span>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-bold">
                 <Lock className="w-3.5 h-3.5 text-slate-500" /> SSL Secured

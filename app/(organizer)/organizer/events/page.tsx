@@ -340,7 +340,7 @@ export default function OrganizerEventsPage() {
                 {/* Footer Action Bar */}
                 <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3 text-xs">
                   <span className="text-[11px] text-slate-500 font-mono flex items-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> MongoDB ObjectId
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> Database Record ID
                   </span>
 
                   <div className="flex items-center gap-2">

@@ -78,7 +78,7 @@ export function EventCreationForm() {
     startTransition(async () => {
       await new Promise((resolve) => setTimeout(resolve, 1000));
       setSuccessMsg(
-        `Event "${title || "New Enterprise Summit 2026"}" published to MongoDB! Total inventory: ${totalCapacity} tickets (${formatCurrency(
+        `Event "${title || "New Enterprise Summit 2026"}" published successfully! Total inventory: ${totalCapacity} tickets (${formatCurrency(
           totalPotentialRevenueLkr * 100
         )} potential).`
       );
@@ -463,7 +463,7 @@ export function EventCreationForm() {
                 className="px-8 py-4 rounded-xl font-extrabold bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-95 disabled:opacity-50 text-white shadow-xl shadow-indigo-600/35 transition-all flex items-center gap-2 text-sm glow-purple"
               >
                 <Sparkles className="w-4 h-4" />
-                {isPending ? "Publishing to MongoDB Atlas..." : "Publish Event & Enable Ticket Sales"}
+                {isPending ? "Publishing Event..." : "Publish Event & Enable Ticket Sales"}
               </button>
             </div>
           </div>

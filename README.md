@@ -1,6 +1,6 @@
 # 🚀 EventLink Enterprise SaaS Platform
 
-**EventLink** is a modern, full-stack multi-tenant event management and ticketing platform built with **Next.js 14 (App Router)**, **TypeScript**, **Prisma ORM**, **MongoDB Atlas**, **NextAuth.js**, **Upstash Redis**, and **Stripe Connect**.
+**EventLink** is a modern, full-stack multi-tenant event management and ticketing platform built with **Next.js 14 (App Router)**, **TypeScript**, **Prisma ORM**, **NextAuth.js**, **Upstash Redis**, and **Stripe Connect**.
 
 ---
 
@@ -11,7 +11,7 @@
 - 📺 **Live Stream Hub**: Interactive virtual event streaming rooms with real-time status management (Draft, Upcoming, Live, Ended, Archived).
 - 💳 **Stripe Connect Integration**: Automated payout splits in Sri Lankan Rupees (LKR) with financial ledger tracking.
 - 🔐 **Authentication & RBAC**: NextAuth.js credentials and SAML Enterprise SSO support with Role-Based Access Control (`ADMIN`, `ORGANIZER`, `ATTENDEE`).
-- ⚡ **High Performance & Security**: Upstash Redis caching, encrypted MongoDB Atlas data security, and Tailwind CSS glassmorphism UI.
+- ⚡ **High Performance & Security**: Upstash Redis caching, encrypted database data security, and Tailwind CSS glassmorphism UI.
 - 🌐 **Netlify Deployment Ready**: Pre-configured `netlify.toml` with `@netlify/plugin-nextjs` and Prisma client build hooks.
 
 ---
@@ -21,7 +21,7 @@
 - **Framework**: [Next.js 14 (App Router)](https://nextjs.org/)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/) & [Lucide Icons](https://lucide.dev/)
-- **Database & ORM**: [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) with [Prisma ORM](https://www.prisma.io/)
+- **Database & ORM**: [Prisma ORM](https://www.prisma.io/)
 - **Authentication**: [NextAuth.js v4](https://next-auth.js.org/) & [Bcrypt.js](https://github.com/dcodeIO/bcrypt.js)
 - **Cache & Rate Limiting**: [Upstash Redis](https://upstash.com/)
 - **Payments**: [Stripe Connect](https://stripe.com/) (LKR Settlement Support)
@@ -34,7 +34,7 @@
 ### 1. Prerequisites
 
 - Node.js 18+ and `npm`
-- MongoDB Atlas cluster URL or local MongoDB instance
+- Database URL connection string
 
 ### 2. Installation
 
@@ -51,8 +51,8 @@ npm install
 Create a `.env` file in the root directory (refer to `.env.example`):
 
 ```env
-# Database (MongoDB Atlas)
-DATABASE_URL="mongodb+srv://<username>:<password>@cluster0.mongodb.net/eventlink_db?retryWrites=true&w=majority"
+# Database
+DATABASE_URL="postgresql://<username>:<password>@localhost:5432/eventlink_db"
 
 # Upstash Redis
 UPSTASH_REDIS_REST_URL="https://your-redis-instance.upstash.io"
@@ -76,7 +76,7 @@ Generate the Prisma Client:
 npm run prisma:generate
 ```
 
-Push schema to MongoDB Atlas:
+Push schema to Database:
 
 ```bash
 npm run prisma:push
