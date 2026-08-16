@@ -12,7 +12,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-900 py-16 px-6 relative overflow-hidden">
+    <div className="min-h-screen bg-[#f8fafc] text-slate-900 py-8 sm:py-16 px-4 sm:px-6 relative overflow-hidden">
       {/* Background Glow */}
       <div className="hero-glow" />
 

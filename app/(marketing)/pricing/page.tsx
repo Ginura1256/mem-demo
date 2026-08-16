@@ -4,7 +4,7 @@ import { formatCurrency } from "@/lib/utils";
 
 export default function PricingPage() {
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-900 py-16 px-6 relative overflow-hidden">
+    <div className="min-h-screen bg-[#f8fafc] text-slate-900 py-10 sm:py-16 px-4 sm:px-6 relative overflow-hidden">
       {/* Background Ambient Glow */}
       <div className="hero-glow" />
 

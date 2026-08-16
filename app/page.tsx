@@ -22,16 +22,16 @@ export default function Home() {
       <div className="hero-glow" />
 
       {/* Hero Section */}
-      <section className="relative pt-20 pb-24 px-6 max-w-7xl mx-auto z-10">
+      <section className="relative pt-12 sm:pt-20 pb-16 sm:pb-24 px-4 sm:px-6 max-w-7xl mx-auto z-10">
         <div className="text-center space-y-6 max-w-4xl mx-auto">
           {/* Top Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold uppercase tracking-wider shadow-sm animate-fade-in">
-            <Sparkles className="w-4 h-4 text-emerald-600" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] sm:text-xs font-bold uppercase tracking-wider shadow-sm animate-fade-in">
+            <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600" />
             <span>Sri Lanka's Enterprise SaaS Event Platform</span>
           </div>
 
           {/* Hero Headline */}
-          <h1 className="text-5xl sm:text-6xl md:text-7xl font-black tracking-tight leading-none font-[family-name:var(--font-outfit)] text-slate-900">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-tight font-[family-name:var(--font-outfit)] text-slate-900">
             Powering Next-Gen <br className="hidden sm:block" />
             <span className="gradient-text">Enterprise Events in LKR</span>
           </h1>

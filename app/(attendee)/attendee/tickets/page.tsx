@@ -140,7 +140,7 @@ export default function AttendeeTicketsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-900 py-8 px-6 relative overflow-hidden">
+    <div className="min-h-screen bg-[#f8fafc] text-slate-900 py-6 sm:py-8 px-4 sm:px-6 relative overflow-hidden">
       {/* Background Ambient Glows */}
       <div className="hero-glow" />
 

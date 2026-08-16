@@ -4,7 +4,7 @@ import { RegistrationDataTable } from "@/components/organizer/RegistrationDataTa
 
 export default function OrganizerDashboardPage() {
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-900 py-10 px-6 relative overflow-hidden">
+    <div className="min-h-screen bg-[#f8fafc] text-slate-900 py-6 sm:py-10 px-4 sm:px-6 relative overflow-hidden">
       {/* Background Glows */}
       <div className="hero-glow" />
 

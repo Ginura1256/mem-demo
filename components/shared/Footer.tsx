@@ -4,7 +4,7 @@ import { Zap, ShieldCheck, Lock } from "lucide-react";
 export function Footer() {
   return (
     <footer className="border-t border-slate-200 bg-white text-slate-700 text-sm relative z-10">
-      <div className="max-w-7xl mx-auto px-6 py-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
         <div className="grid grid-cols-1 md:grid-cols-5 gap-10 border-b border-slate-100 pb-12">
           {/* Brand Col */}
           <div className="md:col-span-2 space-y-4">
