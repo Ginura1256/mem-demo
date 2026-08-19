@@ -21,7 +21,7 @@ import { formatCurrency } from "@/lib/utils";
 
 interface TicketTierInput {
   name: string;
-  tierType: "EARLY_BIRD" | "GENERAL_ADMISSION" | "VIP" | "VIRTUAL_PASS";
+  tierType: "EARLY_BIRD" | "GENERAL_ADMISSION" | "VIP" | "VIRTUAL_PASS" | "VOD_PASS";
   priceInLkr: number;
   capacity: number;
 }
@@ -38,6 +38,7 @@ export function EventCreationForm() {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [streamUrl, setStreamUrl] = useState("");
+  const [vodUrl, setVodUrl] = useState("");
   const [location, setLocation] = useState("Colombo Conference Center / Virtual Stream");
 
   const [ticketTiers, setTicketTiers] = useState<TicketTierInput[]>([
@@ -84,6 +85,7 @@ export function EventCreationForm() {
       setTitle("");
       setDescription("");
       setStreamUrl("");
+      setVodUrl("");
     });
   };
 
@@ -302,6 +304,19 @@ export function EventCreationForm() {
                 />
               </div>
 
+              <div className="md:col-span-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2 flex items-center gap-2">
+                  <Video className="w-4 h-4 text-emerald-600" /> VOD Recording URL (Post-Event)
+                </label>
+                <input
+                  type="url"
+                  placeholder="https://stream.eventlink.io/vod/evt_past_summit"
+                  value={vodUrl}
+                  onChange={(e) => setVodUrl(e.target.value)}
+                  className="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm transition-all font-semibold"
+                />
+              </div>
+
               <div className="md:col-span-2 p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex items-center justify-between text-xs text-emerald-900 font-medium">
                 <div className="flex items-center gap-3">
                   <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
@@ -404,6 +419,7 @@ export function EventCreationForm() {
                       <option value="GENERAL_ADMISSION">General Admission</option>
                       <option value="VIP">VIP Access Pass</option>
                       <option value="VIRTUAL_PASS">Virtual Stream Pass</option>
+                      <option value="VOD_PASS">VOD Recording Pass</option>
                     </select>
                   </div>
 

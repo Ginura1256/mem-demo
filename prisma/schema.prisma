@@ -43,6 +43,7 @@ enum TierType {
   VIP
   VIRTUAL_PASS
   SPEAKER_PASS
+  VOD_PASS
 }
 
 enum RegistrationStatus {
@@ -113,6 +114,7 @@ model Event {
   seasonality     Seasonality     @default(ANNUAL_SERIES)
   streamingStatus StreamingStatus @default(DRAFT)
   streamUrl       String?
+  vodUrl          String?
   
   startDate       DateTime
   endDate         DateTime

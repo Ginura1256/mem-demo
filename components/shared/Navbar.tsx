@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   Menu,
   X,
+  Video,
 } from "lucide-react";
 
 export function Navbar() {
@@ -140,12 +141,23 @@ export function Navbar() {
             <Link
               href="/attendee/tickets"
               className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 ${
-                isActive("/attendee")
+                isActive("/attendee/tickets")
                   ? "text-white bg-emerald-600 shadow-md shadow-emerald-600/30"
                   : "text-slate-700 hover:text-emerald-700 hover:bg-white"
               }`}
             >
               <Ticket className="w-3.5 h-3.5" /> Attendee Portal
+            </Link>
+
+            <Link
+              href="/attendee/vod"
+              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 ${
+                isActive("/attendee/vod")
+                  ? "text-white bg-emerald-600 shadow-md shadow-emerald-600/30"
+                  : "text-slate-700 hover:text-emerald-700 hover:bg-white"
+              }`}
+            >
+              <Video className="w-3.5 h-3.5" /> VOD Library
             </Link>
           </nav>
 
@@ -308,13 +320,27 @@ export function Navbar() {
                 href="/attendee/tickets"
                 onClick={() => setMobileMenuOpen(false)}
                 className={`px-4 py-3 rounded-xl text-sm font-bold flex items-center justify-between transition-all ${
-                  isActive("/attendee")
+                  isActive("/attendee/tickets")
                     ? "bg-emerald-50 text-emerald-700 font-black border border-emerald-200"
                     : "text-slate-700 hover:bg-slate-50"
                 }`}
               >
                 <span className="flex items-center gap-2">
                   <Ticket className="w-4 h-4 text-emerald-600" /> Attendee Portal
+                </span>
+              </Link>
+
+              <Link
+                href="/attendee/vod"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`px-4 py-3 rounded-xl text-sm font-bold flex items-center justify-between transition-all ${
+                  isActive("/attendee/vod")
+                    ? "bg-emerald-50 text-emerald-700 font-black border border-emerald-200"
+                    : "text-slate-700 hover:bg-slate-50"
+                }`}
+              >
+                <span className="flex items-center gap-2">
+                  <Video className="w-4 h-4 text-emerald-600" /> VOD Library
                 </span>
               </Link>
             </div>
